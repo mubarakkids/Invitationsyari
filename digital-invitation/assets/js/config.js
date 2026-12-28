@@ -1,7 +1,7 @@
 /* Paste your Apps Script Web app URL (ends in /exec) between the quotes. */
 (function (App) {
   "use strict";
-  App.API_URL = "";
+  App.API_URL = "https://script.google.com/macros/s/AKfycbzm7qqbbfiXPofPyL1wnTD1PCYDts4m61Dadx3gddnSTxSYm8wKfoXpL0NjnQ_r5TW6/exec";
 
   App.api = {
     ready: function () { return !!App.API_URL; },
