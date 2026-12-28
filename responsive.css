@@ -1,0 +1,21 @@
+/* Mobile-first: base styles are for phones; these add room. */
+.preview-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding-block:.75rem}
+.preview-bar label{display:flex;gap:.5rem;align-items:center;font-weight:500;max-width:100%}
+.preview-bar select{min-height:44px;max-width:100%;min-width:0;font:400 1rem var(--body);border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 .5rem}
+.preview-note{margin:0;font-size:.85rem;color:var(--muted)}
+.preview-mount{max-width:430px;margin-inline:auto}
+@media (min-width:600px){
+  .preview-mount{margin-block:1.5rem;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px #0f3d3699}
+  .preview-mount:has(.notice){box-shadow:none}
+  .steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:820px){
+  .menu-btn{display:none}
+  .site-nav{display:flex;position:static;gap:2rem;border:0;padding:0}
+  .hero{grid-template-columns:1.2fr .8fr;align-items:center;padding-block:4.5rem}
+  .hero-stage{width:330px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
