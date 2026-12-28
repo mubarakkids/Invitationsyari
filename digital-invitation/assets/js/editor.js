@@ -37,6 +37,7 @@
   Object.keys(App.categories).forEach(function (c) { drafts[c] = draftFor(c, (saved.drafts || {})[c]); });
   var fromUrl = new URLSearchParams(location.search).get("template");
   var template = App.findTemplate(fromUrl) || App.findTemplate(saved.template) || App.templates[0];
+  var published = saved.published || {};
   var audioUrl = null, audioName = "", touched = {}, saveTimer = null;
 
   function data() { return drafts[template.category]; }
@@ -44,7 +45,7 @@
   function persist() {
     clearTimeout(saveTimer);
     saveTimer = null;
-    var ok = App.storage.save({ template: template.id, drafts: drafts });
+    var ok = App.storage.save({ template: template.id, drafts: drafts, published: published });
     status.textContent = ok ? "Draf tersimpan." :
       "Draf tidak bisa disimpan. Penyimpanan browser penuh atau diblokir; coba hapus sebagian foto.";
     status.classList.toggle("is-error", !ok);
@@ -227,7 +228,7 @@
       form.append(g);
     }
 
-    form.append(photoGroup(d), audioGroup());
+    form.append(photoGroup(d), audioGroup(), publishGroup());
 
     g = el("div", "form-actions");
     var summary = el("div", "summary");
@@ -237,7 +238,8 @@
       summary.textContent = keys.length ? "Masih ada " + keys.length + " isian yang kosong." : "Semua isian wajib sudah lengkap.";
       if (keys.length) form.querySelector("#f-" + keys[0]).focus();
     }), button("Hapus semua draf", "link-btn", function () {
-      if (!window.confirm("Hapus semua draf dan foto di perangkat ini?")) return;
+      if (!window.confirm("Hapus semua draf dan foto di perangkat ini? Undangan yang sudah terbit tetap ada, tetapi tidak bisa diperbarui lagi.")) return;
+      published = {};
       clearTimeout(saveTimer);
       saveTimer = null;
       var ok = App.storage.clear();
@@ -348,6 +350,86 @@
     }), msg, audioNote, player);
     player.addEventListener("error", function () { msg.textContent = "Audio ini tidak bisa diputar di browser."; });
     showAudio();
+    return g;
+  }
+
+  /* ---- Publish and share ---- */
+  function publishGroup() {
+    var cat = template.category, d = data();
+    var g = group("Terbitkan", "Teks undangan dikirim ke server dan bisa dibaca siapa pun yang memegang tautannya. Foto dan audio tidak ikut terkirim.");
+    g.className = "share";
+    if (!App.api.ready()) {
+      g.append(el("p", "warn", "Server belum diatur, jadi undangan belum bisa diterbitkan."));
+      return g;
+    }
+    var msg = el("p", "hint");
+    msg.setAttribute("role", "status");
+    var box = el("div");
+    var send = button("", "btn", function () {
+      var errs = showErrors(true), keys = Object.keys(errs);
+      if (keys.length) {
+        msg.textContent = "Lengkapi dulu " + keys.length + " isian wajib.";
+        form.querySelector("#f-" + keys[0]).focus();
+        return;
+      }
+      var payload = JSON.parse(JSON.stringify(d));
+      delete payload.photos;
+      payload.template = template.id;
+      var old = published[cat] || {};
+      send.disabled = true;
+      msg.textContent = "Mengirim…";
+      App.api.call("", { action: "publish", data: payload, id: old.id, key: old.key }).then(function (r) {
+        published[cat] = { id: r.id, key: r.key };
+        persist();
+        msg.textContent = old.id ? "Undangan diperbarui. Tautannya tetap sama." : "Undangan sudah terbit.";
+        drawShare();
+      }).catch(function (e) {
+        if (e.gone) { delete published[cat]; persist(); drawShare(); }
+        msg.textContent = e.message;
+      }).finally(function () { send.disabled = false; });
+    });
+    function drawShare() {
+      var p = published[cat];
+      send.textContent = p ? "Perbarui undangan" : "Terbitkan undangan";
+      box.replaceChildren();
+      if (!p) return;
+      var to = el("input");
+      to.id = "f-guest";
+      to.maxLength = 60;
+      var lab = el("label", "", "Nama tamu (opsional)");
+      lab.htmlFor = to.id;
+      var wrap = el("div", "field");
+      wrap.append(lab, to);
+      var out = el("output");
+      function link() {
+        var u = new URL("../invitation/index.html", location.href);
+        u.searchParams.set("id", p.id);
+        if (to.value.trim()) u.searchParams.set("to", to.value.trim());
+        return u.href;
+      }
+      var wa = el("a", "btn", "Bagikan ke WhatsApp");
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      var open = el("a", "btn btn-line", "Buka undangan");
+      open.target = "_blank";
+      open.rel = "noopener";
+      function refresh() {
+        var url = link();
+        out.textContent = open.href = url;
+        wa.href = "https://wa.me/?text=" + encodeURIComponent("Assalamu’alaikum. Kami mengundang " +
+          (to.value.trim() || "Bapak/Ibu/Saudara/i") + " untuk hadir. Undangan: " + url);
+      }
+      to.addEventListener("input", refresh);
+      var actions = el("div", "actions");
+      actions.append(wa, open, button("Salin tautan", "link-btn", function () {
+        navigator.clipboard.writeText(link()).then(function () { msg.textContent = "Tautan disalin."; },
+          function () { msg.textContent = "Salin tautan secara manual."; });
+      }));
+      box.append(wrap, out, actions);
+      refresh();
+    }
+    g.append(send, msg, box);
+    drawShare();
     return g;
   }
 

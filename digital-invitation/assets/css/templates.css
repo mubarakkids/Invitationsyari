@@ -58,3 +58,13 @@
 @keyframes reveal{from{opacity:0;transform:translateY(24px)}}
 
 img.photo-slot{width:100%;height:100%;object-fit:cover}
+
+/* RSVP and wishes on the public page */
+.rsvp form{display:grid;gap:.75rem;text-align:left}
+.rsvp label{display:grid;gap:.25rem;font-weight:500}
+.rsvp input,.rsvp select,.rsvp textarea{width:100%;min-height:46px;padding:.5rem .7rem;font:400 1rem var(--body);color:#16231f;background:#fff;border:1px solid var(--t-accent);border-radius:6px}
+.rsvp .open-btn{justify-self:center}
+.rsvp [role=status]{text-align:center}
+.wishes{list-style:none;padding:0;text-align:left;max-height:22rem;overflow-y:auto}
+.wishes li{padding:.75rem 0;border-top:1px solid color-mix(in srgb,var(--t-accent) 40%,transparent);overflow-wrap:anywhere}
+.wishes p{margin:0}

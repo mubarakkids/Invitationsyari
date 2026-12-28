@@ -37,3 +37,5 @@ audio{width:100%}
   .editor[data-view] form,.editor[data-view] .editor-preview{display:block}
   .editor-preview{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto}
 }
+.share output{display:block;overflow-wrap:anywhere;margin-bottom:.75rem}
+.share .actions{margin:0 0 .75rem}
