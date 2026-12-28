@@ -1,0 +1,38 @@
+# InvitationSyari
+
+Free, open-source digital invitations. Static HTML, CSS and JavaScript: no build step, no backend.
+
+## Status
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | Landing page, navigation, six-template catalog, previews, responsive layout | Done |
+| 2 | Editor, validation, media previews, LocalStorage | Not started |
+| 3 | Public invitation page, countdown, maps embed, music, WhatsApp sharing | Not started |
+| 4 | RSVP and guest wishes (local) | Not started |
+| 5 | Testing, performance, deployment | Not started |
+
+`editor/`, `invitation/` and `editor.js`, `storage.js`, `rsvp.js`, `editor.css` are placeholders.
+
+## Run locally
+    python3 -m http.server 8000
+Open http://localhost:8000
+
+## Deploy to GitHub Pages
+1. Create a repository and push the **contents** of this folder to the `main` branch (include `.nojekyll`).
+2. In the repository: Settings → Pages → Source: "Deploy from a branch".
+3. Choose `main` and `/ (root)`, then save.
+4. The site appears at `https://USERNAME.github.io/REPOSITORY/`.
+
+All paths are relative, so subdirectory hosting works.
+
+## Preview links
+`preview/index.html?template=sakinah&to=Bapak+Ahmad`
+
+Template ids: sakinah, mawaddah, rahmah, nusantara, hilal, raudhah.
+
+## Add a template
+Add an entry in `assets/js/templates.js`; add a `.frame-*` or `.pattern-*` rule in `assets/css/templates.css` if needed.
+
+## Credits and license
+Fonts (SIL OFL, see `assets/fonts/LICENSE-*`): Cormorant Garamond, Plus Jakarta Sans, Amiri.
+No project license has been chosen yet. Add a `LICENSE` file (MIT is a common choice) before publishing as open source.
