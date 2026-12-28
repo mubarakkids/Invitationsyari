@@ -56,3 +56,5 @@
 .source{font-size:.85rem}
 .is-open .inv-body{animation:reveal .7s ease both}
 @keyframes reveal{from{opacity:0;transform:translateY(24px)}}
+
+img.photo-slot{width:100%;height:100%;object-fit:cover}

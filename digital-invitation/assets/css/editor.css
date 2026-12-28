@@ -1,1 +1,39 @@
-/* Phase 2: editor styles. */
+/* Editor. Phones switch between form and preview; wide screens show both. */
+.editor-head{padding-bottom:0}
+.editor-head h1{font-size:clamp(2.2rem,5vw,3.2rem)}
+.save-status{min-height:1.6em;color:var(--muted);font-size:.9rem}
+.save-status.is-error{color:#a32020;font-weight:700}
+.tabs{display:flex;gap:.5rem;position:sticky;top:0;z-index:5;background:var(--paper);padding-block:.6rem}
+.editor{display:grid;gap:2rem;padding-bottom:2rem;align-items:start}
+.editor>*{min-width:0}
+.editor{scroll-margin-top:4.5rem}
+.editor[data-view=form] .editor-preview,.editor[data-view=preview] form{display:none}
+fieldset{margin:0 0 1.25rem;padding:1.25rem;background:var(--white);border:1px solid var(--line);border-radius:10px;min-width:0}
+legend{font:600 1.35rem var(--display);padding:0 .4rem}
+.field{margin-bottom:.75rem}
+.field label{display:block;font-weight:500;margin-bottom:.25rem}
+.field input,.field textarea,fieldset select{width:100%;min-height:46px;padding:.55rem .7rem;font:400 1rem var(--body);color:var(--ink);background:#fff;border:1px solid #9fb0a6;border-radius:6px}
+.field textarea{resize:vertical}
+.field textarea[lang=ar]{font:1.35rem/2 Amiri,serif}
+[aria-invalid=true]{border-color:#a32020!important}
+.error,.warn{margin:.2rem 0 0;color:#a32020;font-size:.88rem}
+.warn{color:var(--brass);margin-bottom:.75rem}
+.error:empty,.warn:empty{display:none}
+.hint{margin:.25rem 0 .75rem;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.event-row{border-bottom:1px solid var(--line);margin-bottom:1rem;padding-bottom:.5rem}
+button.btn{border:0;font:500 1rem var(--body);cursor:pointer}
+.link-btn{min-height:44px;padding:0;border:0;background:none;color:var(--green);font:500 .95rem var(--body);text-decoration:underline;cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.thumbs figure{margin:0}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+audio{width:100%}
+.form-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.summary{flex-basis:100%}
+.editor-preview{width:100%;max-width:400px;margin-inline:auto;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.editor-preview .invitation .cover{min-height:600px}
+@media (min-width:900px){
+  .tabs{display:none}
+  .editor{grid-template-columns:minmax(0,1fr) 390px}
+  .editor[data-view] form,.editor[data-view] .editor-preview{display:block}
+  .editor-preview{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto}
+}

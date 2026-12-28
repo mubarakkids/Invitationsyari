@@ -78,10 +78,21 @@
     map.rel = "noopener";
     events.append(map);
 
-    var gallery = section("Galeri", "gallery");
-    var grid = el("div", "gallery-grid");
-    for (var i = 0; i < 3; i++) grid.append(el("div", "photo-slot", "Tempat foto"));
-    gallery.append(grid);
+    /* Samples have no "photos" key and show placeholders. A user's draft has an
+       array: show its photos, or no gallery at all when it is empty. */
+    var gallery = null;
+    if (!data.photos || data.photos.length) {
+      gallery = section("Galeri", "gallery");
+      var grid = el("div", "gallery-grid");
+      (data.photos || [null, null, null]).forEach(function (src, i) {
+        if (!src) { grid.append(el("div", "photo-slot", "Tempat foto")); return; }
+        var img = el("img", "photo-slot");
+        img.src = src;
+        img.alt = "Foto " + (i + 1);
+        grid.append(img);
+      });
+      gallery.append(grid);
+    }
 
     var closing = section("", "closing");
     if (data.verse) {
@@ -93,7 +104,7 @@
     closing.append(el("p", "", "Merupakan kebahagiaan bagi kami atas kehadiran dan doa restu Anda."),
       el("p", "", "Wassalamu’alaikum warahmatullahi wabarakatuh"));
 
-    body.append(intro, hosts, events, gallery, closing);
+    body.append.apply(body, [intro, hosts, events, gallery, closing].filter(Boolean));
     root.append(cover, body);
 
     open.addEventListener("click", function () {

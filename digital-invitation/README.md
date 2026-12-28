@@ -6,12 +6,12 @@ Free, open-source digital invitations. Static HTML, CSS and JavaScript: no build
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Landing page, navigation, six-template catalog, previews, responsive layout | Done |
-| 2 | Editor, validation, media previews, LocalStorage | Not started |
+| 2 | Editor, validation, media previews, LocalStorage | Done |
 | 3 | Public invitation page, countdown, maps embed, music, WhatsApp sharing | Not started |
 | 4 | RSVP and guest wishes (local) | Not started |
 | 5 | Testing, performance, deployment | Not started |
 
-`editor/`, `invitation/` and `editor.js`, `storage.js`, `rsvp.js`, `editor.css` are placeholders.
+`invitation/` and `rsvp.js` are placeholders. The editor keeps drafts (text and resized photos) in `localStorage`; the chosen audio file is previewed but not saved.
 
 ## Run locally
     python3 -m http.server 8000

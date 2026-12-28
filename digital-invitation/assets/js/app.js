@@ -105,6 +105,8 @@
       return;
     }
     picker.value = t.id;
+    var use = $("#use-template");
+    if (use) use.href = base + "editor/index.html?template=" + encodeURIComponent(t.id);
     document.title = "Pratinjau " + t.name + " | InvitationSyari";
     var guest = (params.get("to") || "Tamu Undangan").slice(0, 60);
     mount.append(App.renderInvitation(t, App.samples[t.category], guest));

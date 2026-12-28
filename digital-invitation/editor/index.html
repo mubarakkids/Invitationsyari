@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editor | InvitationSyari</title>
-<meta name="description" content="Editor undangan belum tersedia. Fitur ini dibangun pada tahap berikutnya.">
+<title>Buat undangan | InvitationSyari</title>
+<meta name="description" content="Isi data undangan, lihat pratinjaunya, dan simpan draf di browser Anda.">
 <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/main.css">
 <link rel="stylesheet" href="../assets/css/templates.css">
+<link rel="stylesheet" href="../assets/css/editor.css">
 <link rel="stylesheet" href="../assets/css/responsive.css">
 <script src="../assets/js/templates.js" defer></script>
 <script src="../assets/js/invitation.js" defer></script>
 <script src="../assets/js/app.js" defer></script>
+<script src="../assets/js/storage.js" defer></script>
+<script src="../assets/js/editor.js" defer></script>
 </head>
 <body data-base="../">
 <a class="skip" href="#main">Langsung ke isi</a>
@@ -21,14 +24,27 @@
   <nav class="site-nav" id="nav" aria-label="Utama">
     <a href="../index.html">Beranda</a>
     <a href="../templates/index.html">Template</a>
+    <a href="../editor/index.html" aria-current="page">Buat undangan</a>
     <a href="../index.html#cara">Cara kerja</a>
     <a href="../index.html#tanya">Tanya jawab</a>
   </nav>
 </div></header>
 <main id="main">
-<div class="notice"><h1>Belum tersedia</h1><p>Editor undangan belum tersedia. Fitur ini dibangun pada tahap berikutnya.</p><a class="btn" href="../templates/index.html">Lihat template</a></div>
+<div class="wrap page-title editor-head">
+  <h1>Buat undangan</h1>
+  <p>Draf tersimpan otomatis di browser perangkat ini. Data Anda tidak dikirim ke mana pun. Tautan untuk dibagikan ke tamu belum tersedia (tahap berikutnya).</p>
+  <p class="save-status" id="save-status" role="status"></p>
+</div>
+<div class="wrap tabs" role="group" aria-label="Tampilan">
+  <button type="button" class="chip" data-view="form" aria-pressed="true">Isi data</button>
+  <button type="button" class="chip" data-view="preview" aria-pressed="false">Pratinjau</button>
+</div>
+<div class="wrap editor" id="editor" data-view="form">
+  <form id="form" novalidate></form>
+  <section class="editor-preview" aria-label="Pratinjau undangan"><div id="live"></div></section>
+</div>
 </main>
-<footer class="site-footer"><div class="wrap">InvitationSyari, proyek undangan digital gratis dan open source. Semua nama pada contoh adalah fiktif.</div></footer>
-<noscript><p class="notice">Aktifkan JavaScript untuk melihat template.</p></noscript>
+<footer class="site-footer"><div class="wrap">InvitationSyari, proyek undangan digital gratis dan open source.</div></footer>
+<noscript><p class="notice">Aktifkan JavaScript untuk memakai editor.</p></noscript>
 </body>
 </html>
